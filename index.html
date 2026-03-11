@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bekzodbek Otaboyev | Web Developer</title>
+    <link rel="stylesheet" href="/sytle.css">
+    <meta name="description" content="Portfolio of Bekzodbek Otaboyev - Web Developer & Python Enthusiast">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">  
+    <script src="/script.js"></script>
+</head>
+<body class="font-sans antialiased transition-colors duration-300 bg-white dark:bg-[#0F172A] text-[#0F172A] dark:text-white overflow-x-hidden">
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 bg-white/80 dark:bg-[#0F172A]/80 backdrop-blur-md border-b border-gray-200 dark:border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center">
+                    <span class="font-mono font-bold text-xl text-primary-light dark:text-primary-dark">
+                        &lt;Bekzodbek /&gt;
+                    </span>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#home" class="nav-link text-sm font-medium hover:text-primary-light dark:hover:text-primary-dark transition-colors" data-i18n="nav_home">Home</a>
+                    <a href="#about" class="nav-link text-sm font-medium hover:text-primary-light dark:hover:text-primary-dark transition-colors" data-i18n="nav_about">About</a>
+                    <a href="#skills" class="nav-link text-sm font-medium hover:text-primary-light dark:hover:text-primary-dark transition-colors" data-i18n="nav_skills">Skills</a>
+                    <a href="#projects" class="nav-link text-sm font-medium hover:text-primary-light dark:hover:text-primary-dark transition-colors" data-i18n="nav_projects">Projects</a>
+                    <a href="#experience" class="nav-link text-sm font-medium hover:text-primary-light dark:hover:text-primary-dark transition-colors" data-i18n="nav_experience">Experience</a>
+                    <a href="#contact" class="nav-link text-sm font-medium hover:text-primary-light dark:hover:text-primary-dark transition-colors" data-i18n="nav_contact">Contact</a>
+                      <!-- Language Switch -->
+                    <button id="lang-toggle" class="flex items-center space-x-1 px-3 py-1 rounded-full border border-gray-300 dark:border-gray-600 hover:border-primary-light dark:hover:border-primary-dark transition-colors">
+                        <i data-lucide="globe" class="w-4 h-4"></i>
+                        <span id="current-lang" class="text-sm font-medium">EN</span>
+                    </button>
+                    
+                    <!-- Theme Toggle -->
+                    <button id="theme-toggle" class="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">
+                        <i data-lucide="sun" class="w-5 h-5 hidden dark:block"></i>
+                        <i data-lucide="moon" class="w-5 h-5 block dark:hidden"></i>
+                    </button>
+                </div>
+                
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center space-x-4">
+                    <button id="lang-toggle-mobile" class="flex items-center space-x-1 px-2 py-1 rounded-full border border-gray-300 dark:border-gray-600">
+                        <span id="current-lang-mobile" class="text-sm font-medium">EN</span>
+                    </button>
+                    <button id="theme-toggle-mobile" class="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800">
+                        <i data-lucide="sun" class="w-5 h-5 hidden dark:block"></i>
+                        <i data-lucide="moon" class="w-5 h-5 block dark:hidden"></i>
+                    </button>
+                    <button id="mobile-menu-btn" class="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white dark:bg-[#0F172A] border-b border-gray-200 dark:border-gray-800">
+            <div class="px-4 pt-2 pb-4 space-y-1">
+                <a href="#home" class="block px-3 py-2 rounded-md text-base font-medium hover:bg-gray-100 dark:hover:bg-gray-800" data-i18n="nav_home">Home</a>
+                <a href="#about" class="block px-3 py-2 rounded-md text-base font-medium hover:bg-gray-100 dark:hover:bg-gray-800" data-i18n="nav_about">About</a>
+                <a href="#skills" class="block px-3 py-2 rounded-md text-base font-medium hover:bg-gray-100 dark:hover:bg-gray-800" data-i18n="nav_skills">Skills</a>
+                <a href="#projects" class="block px-3 py-2 rounded-md text-base font-medium hover:bg-gray-100 dark:hover:bg-gray-800" data-i18n="nav_projects">Projects</a>
+                <a href="#experience" class="block px-3 py-2 rounded-md text-base font-medium hover:bg-gray-100 dark:hover:bg-gray-800" data-i18n="nav_experience">Experience</a>
+                <a href="#contact" class="block px-3 py-2 rounded-md text-base font-medium hover:bg-gray-100 dark:hover:bg-gray-800" data-i18n="nav_contact">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative min-h-screen flex items-center justify-center overflow-hidden">
+        <canvas id="particles-canvas"></canvas>
+        
+        <div class="relative z-10 text-center px-4 max-w-5xl mx-auto">
+            <div class="mb-6">
+                <span class="inline-block px-4 py-2 rounded-full bg-primary-light/10 dark:bg-primary-dark/20 text-primary-light dark:text-primary-dark text-sm font-mono mb-4 reveal">
+                    <span class="typing-text" data-i18n="hero_greeting">Hello, World!</span>
+                </span>
+            </div>
+            
+            <h1 class="text-5xl md:text-7xl lg:text-8xl font-bold mb-6 reveal">
+                <span class="block text-transparent bg-clip-text bg-gradient-to-r from-primary-light to-purple-600 dark:from-primary-dark dark:to-purple-400">
+                    Bekzodbek
+                </span>
+                <span class="block text-3xl md:text-5xl lg:text-6xl mt-2 text-gray-600 dark:text-gray-300 typing-cursor" id="typing-role">
+                    Web Developer
+                </span>
+            </h1>
+            
+            <p class="text-lg md:text-xl text-gray-600 dark:text-gray-400 max-w-2xl mx-auto mb-10 reveal" data-i18n="hero_description">
+                Passionate about creating beautiful, functional web experiences. Specializing in modern frontend development and Python automation.
+            </p>
+            
+            <div class="flex flex-col sm:flex-row gap-4 justify-center reveal">
+                <a href="#projects" class="ripple-btn relative overflow-hidden px-8 py-4 bg-primary-light dark:bg-primary-dark text-white rounded-full font-semibold hover:shadow-lg hover:shadow-primary-light/50 dark:hover:shadow-primary-dark/50 transition-all transform hover:scale-105">
+                    <span data-i18n="cta_projects">View Projects</span>
+                    <i data-lucide="arrow-right" class="inline-block w-5 h-5 ml-2"></i>
+                </a>
+                <a href="#contact" class="ripple-btn relative overflow-hidden px-8 py-4 border-2 border-primary-light dark:border-primary-dark text-primary-light dark:text-primary-dark rounded-full font-semibold hover:bg-primary-light/10 dark:hover:bg-primary-dark/10 transition-all">
+                    <span data-i18n="cta_contact">Contact Me</span>
+                </a>
+            </div>
+            
+            <!-- Scroll Indicator -->
+            <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
+                <i data-lucide="chevron-down" class="w-6 h-6 text-gray-400"></i>
+            </div>
+        </div>
+        
+        <!-- Background Gradient Orbs -->
+        <div class="absolute top-20 left-10 w-72 h-72 bg-primary-light/30 dark:bg-primary-dark/20 rounded-full blur-3xl animate-pulse"></div>
+        <div class="absolute bottom-20 right-10 w-96 h-96 bg-purple-500/20 dark:bg-purple-500/10 rounded-full blur-3xl animate-pulse delay-1000"></div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 md:py-32 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <!-- Image Side -->
+                <div class="relative reveal">
+                    <div class="relative w-full max-w-md mx-auto">
+                        <div class="absolute inset-0 bg-gradient-to-br from-primary-light to-purple-600 rounded-2xl transform rotate-6 opacity-20"></div>
+                        <div class="relative bg-gray-200 dark:bg-gray-700 rounded-2xl overflow-hidden aspect-square flex items-center justify-center">
+                            <div class="text-center p-8">
+                                <img src="/image.png"  class="w-50 h-50 mx-auto text-gray-100 mb-5">
+                                <p class="text-gray-500 dark:text-gray-400 font-mono">Profile Image</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Floating Stats Cards -->
+                        <div class="absolute -bottom-6 -right-6 bg-white dark:bg-[#1E293B] p-4 rounded-xl shadow-xl border border-gray-100 dark:border-gray-700">
+                            <div class="flex items-center gap-3">
+                                <div class="w-12 h-12 bg-primary-light/10 dark:bg-primary-dark/20 rounded-full flex items-center justify-center">
+                                    <i data-lucide="code-2" class="w-6 h-6 text-primary-light dark:text-primary-dark"></i>
+                                </div>
+                                <div>
+                                    <p class="text-2xl font-bold" id="stat-years">2+</p>
+                                    <p class="text-sm text-gray-500 dark:text-gray-400" data-i18n="stat_years">Years Learning</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="absolute -top-6 -left-6 bg-white dark:bg-[#1E293B] p-4 rounded-xl shadow-xl border border-gray-100 dark:border-gray-700">
+                            <div class="flex items-center gap-3">
+                                <div class="w-12 h-12 bg-green-100 dark:bg-green-900/30 rounded-full flex items-center justify-center">
+                                    <i data-lucide="folder-git" class="w-6 h-6 text-green-600 dark:text-green-400"></i>
+                                </div>
+                                <div>
+                                    <p class="text-2xl font-bold" id="stat-projects">10+</p>
+                                    <p class="text-sm text-gray-500 dark:text-gray-400" data-i18n="stat_projects">Projects</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Content Side -->
+                <div class="reveal">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-6">
+                        <span data-i18n="about_title">About Me</span>
+                        <span class="block w-20 h-1 bg-primary-light dark:bg-primary-dark mt-2 rounded-full"></span>
+                    </h2>
+                    
+                    <div class="space-y-4 text-gray-600 dark:text-gray-300 leading-relaxed">
+                        <p data-i18n="about_p1">
+                            I'm Bekzodbek Otaboyev, a passionate self-taught web developer from Uzbekistan. My journey into programming started with curiosity and has grown into a deep passion for creating digital solutions.
+                        </p>
+                        <p data-i18n="about_p2">
+                            I specialize in frontend development with HTML, CSS, and JavaScript, while also exploring Python for backend automation and Telegram bot development. I'm constantly learning and keeping up with modern web technologies.
+                        </p>
+                        <p data-i18n="about_p3">
+                            When I'm not coding, I'm exploring AI technologies, contributing to open-source projects, or learning new frameworks to expand my skill set.
+                        </p>
+                    </div>
+                    
+                    <!-- Tech Stack Tags -->
+                    <div class="mt-8 flex flex-wrap gap-3">
+                        <span class="px-4 py-2 bg-orange-100 dark:bg-orange-900/30 text-orange-700 dark:text-orange-300 rounded-full text-sm font-medium flex items-center gap-2">
+                            <i data-lucide="file-code" class="w-4 h-4"></i> HTML5
+                        </span>
+                        <span class="px-4 py-2 bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 rounded-full text-sm font-medium flex items-center gap-2">
+                            <i data-lucide="palette" class="w-4 h-4"></i> CSS3
+                        </span>
+                        <span class="px-4 py-2 bg-yellow-100 dark:bg-yellow-900/30 text-yellow-700 dark:text-yellow-300 rounded-full text-sm font-medium flex items-center gap-2">
+                            <i data-lucide="code" class="w-4 h-4"></i> JavaScript
+                        </span>
+                        <span class="px-4 py-2 bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-300 rounded-full text-sm font-medium flex items-center gap-2">
+                            <i data-lucide="terminal" class="w-4 h-4"></i> Python
+                        </span>
+                        <span class="px-4 py-2 bg-purple-100 dark:bg-purple-900/30 text-purple-700 dark:text-purple-300 rounded-full text-sm font-medium flex items-center gap-2">
+                            <i data-lucide="figma" class="w-4 h-4"></i> Figma
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-20 md:py-32 bg-[#F1F5F9] dark:bg-[#1E293B]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4" data-i18n="skills_title">My Skills</h2>
+                <p class="text-gray-600 dark:text-gray-400 max-w-2xl mx-auto" data-i18n="skills_subtitle">Technologies and tools I work with to bring ideas to life</p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Frontend -->
+                <div class="bg-white dark:bg-[#0F172A] rounded-2xl p-8 shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2 reveal">
+                    <div class="w-14 h-14 bg-blue-100 dark:bg-blue-900/30 rounded-xl flex items-center justify-center mb-6">
+                        <i data-lucide="layout" class="w-7 h-7 text-blue-600 dark:text-blue-400"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4" data-i18n="skill_frontend">Frontend</h3>
+                    <div class="space-y-4">
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span class="text-sm font-medium">HTML5</span>
+                                <span class="text-sm text-gray-500">90%</span>
+                            </div>
+                            <div class="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2">
+                                <div class="skill-bar bg-gradient-to-r from-orange-400 to-orange-600 h-2 rounded-full" style="width: 0%" data-width="90%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span class="text-sm font-medium">CSS3 / Tailwind</span>
+                                <span class="text-sm text-gray-500">85%</span>
+                            </div>
+                            <div class="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2">
+                                <div class="skill-bar bg-gradient-to-r from-blue-400 to-blue-600 h-2 rounded-full" style="width: 0%" data-width="85%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span class="text-sm font-medium">JavaScript</span>
+                                <span class="text-sm text-gray-500">75%</span>
+                            </div>
+                            <div class="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2">
+                                <div class="skill-bar bg-gradient-to-r from-yellow-400 to-yellow-600 h-2 rounded-full" style="width: 0%" data-width="75%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Backend -->
+                <div class="bg-white dark:bg-[#0F172A] rounded-2xl p-8 shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2 reveal">
+                    <div class="w-14 h-14 bg-green-100 dark:bg-green-900/30 rounded-xl flex items-center justify-center mb-6">
+                        <i data-lucide="server" class="w-7 h-7 text-green-600 dark:text-green-400"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4" data-i18n="skill_backend">Backend</h3>
+                    <div class="space-y-4">
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span class="text-sm font-medium">Python</span>
+                                <span class="text-sm text-gray-500">80%</span>
+                            </div>
+                            <div class="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2">
+                                <div class="skill-bar bg-gradient-to-r from-green-400 to-green-600 h-2 rounded-full" style="width: 0%" data-width="80%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <span class="text-sm font-medium">Telegram Bots</span>
+                                <span class="text-sm text-gray-500">70%</span>
+                            </div>
+                            <div class="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2">
+                                <div class="skill-bar bg-gradient-to-r from-blue-400 to-cyan-600 h-2 rounded-full" style="width: 0%" data-width="70%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Tools -->
+                <div class="bg-white dark:bg-[#0F172A] rounded-2xl p-8 shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2 reveal">
+                    <div class="w-14 h-14 bg-purple-100 dark:bg-purple-900/30 rounded-xl flex items-center justify-center mb-6">
+                        <i data-lucide="wrench" class="w-7 h-7 text-purple-600 dark:text-purple-400"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4" data-i18n="skill_tools">Tools</h3>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div class="flex items-center gap-2 p-3 bg-gray-50 dark:bg-gray-800 rounded-lg">
+                            <i data-lucide="figma" class="w-5 h-5 text-purple-500"></i>
+                            <span class="text-sm font-medium">Figma</span>
+                        </div>
+                        <div class="flex items-center gap-2 p-3 bg-gray-50 dark:bg-gray-800 rounded-lg">
+                            <i data-lucide="git-branch" class="w-5 h-5 text-orange-500"></i>
+                            <span class="text-sm font-medium">Git</span>
+                        </div>
+                        <div class="flex items-center gap-2 p-3 bg-gray-50 dark:bg-gray-800 rounded-lg">
+                            <i data-lucide="github" class="w-5 h-5 text-gray-700 dark:text-gray-300"></i>
+                            <span class="text-sm font-medium">GitHub</span>
+                        </div>
+                        <div class="flex items-center gap-2 p-3 bg-gray-50 dark:bg-gray-800 rounded-lg">
+                            <i data-lucide="send" class="w-5 h-5 text-blue-500"></i>
+                            <span class="text-sm font-medium">Telegram</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-20 md:py-32">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4" data-i18n="projects_title">Featured Projects</h2>
+                <p class="text-gray-600 dark:text-gray-400 max-w-2xl mx-auto" data-i18n="projects_subtitle">Some of my recent work and personal projects</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Project 1 -->
+                <div class="project-card bg-white dark:bg-[#1E293B] rounded-2xl overflow-hidden shadow-lg border border-gray-100 dark:border-gray-800 reveal">
+                    <div class="h-48 bg-gradient-to-br from-blue-400 to-blue-600 flex items-center justify-center">
+                        <i data-lucide="globe" class="w-20 h-20 text-white/50"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Portfolio Website</h3>
+                        <p class="text-gray-600 dark:text-gray-400 text-sm mb-4" data-i18n="project1_desc">Personal portfolio website with dark/light mode and animations</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="px-2 py-1 bg-orange-100 dark:bg-orange-900/30 text-orange-700 dark:text-orange-300 text-xs rounded">HTML</span>
+                            <span class="px-2 py-1 bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 text-xs rounded">CSS</span>
+                            <span class="px-2 py-1 bg-yellow-100 dark:bg-yellow-900/30 text-yellow-700 dark:text-yellow-300 text-xs rounded">JS</span>
+                        </div>
+                        <div class="flex gap-3">
+                            <a href="https://github.com/BekzodbekOtaboyev?tab=repositories" class="flex-1 text-center py-2 bg-primary-light dark:bg-primary-dark text-white rounded-lg text-sm font-medium hover:opacity-90 transition-opacity">
+                                <span data-i18n="btn_live">Live Demo</span>
+                            </a>
+                            <a href="https://github.com/BekzodbekOtaboyev?tab=repositories" class="flex-1 text-center py-2 border border-gray-300 dark:border-gray-600 rounded-lg text-sm font-medium hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
+                                <span data-i18n="btn_code">Code</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Project 2 -->
+                <div class="project-card bg-white dark:bg-[#1E293B] rounded-2xl overflow-hidden shadow-lg border border-gray-100 dark:border-gray-800 reveal">
+                    <div class="h-48 bg-gradient-to-br from-green-400 to-green-600 flex items-center justify-center">
+                        <i data-lucide="bot" class="w-20 h-20 text-white/50"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Telegram Bot</h3>
+                        <p class="text-gray-600 dark:text-gray-400 text-sm mb-4" data-i18n="project2_desc">Automated Telegram bot for task management and notifications</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="px-2 py-1 bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-300 text-xs rounded">Python</span>
+                            <span class="px-2 py-1 bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 text-xs rounded">Telegram API</span>
+                        </div>
+                        <div class="flex gap-3">
+                            <a href="https://t.me/Bek_qoravulbot" class="flex-1 text-center py-2 bg-primary-light dark:bg-primary-dark text-white rounded-lg text-sm font-medium hover:opacity-90 transition-opacity">
+                                <span data-i18n="btn_live">Live Demo</span>
+                            </a>
+                            <a href="https://github.com/BekzodbekOtaboyev?tab=repositories" class="flex-1 text-center py-2 border border-gray-300 dark:border-gray-600 rounded-lg text-sm font-medium hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
+                                <span data-i18n="btn_code">Code</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Project 3 -->
+                <div class="project-card bg-white dark:bg-[#1E293B] rounded-2xl overflow-hidden shadow-lg border border-gray-100 dark:border-gray-800 reveal">
+                    <div class="h-48 bg-gradient-to-br from-purple-400 to-purple-600 flex items-center justify-center">
+                        <i data-lucide="shopping-cart" class="w-20 h-20 text-white/50"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">E-commerce Landing</h3>
+                        <p class="text-gray-600 dark:text-gray-400 text-sm mb-4" data-i18n="project3_desc">Modern landing page for an online store with responsive design</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="px-2 py-1 bg-orange-100 dark:bg-orange-900/30 text-orange-700 dark:text-orange-300 text-xs rounded">HTML</span>
+                            <span class="px-2 py-1 bg-cyan-100 dark:bg-cyan-900/30 text-cyan-700 dark:text-cyan-300 text-xs rounded">Tailwind</span>
+                            <span class="px-2 py-1 bg-yellow-100 dark:bg-yellow-900/30 text-yellow-700 dark:text-yellow-300 text-xs rounded">JS</span>
+                        </div>
+                        <div class="flex gap-3">
+                            <a href="#" class="flex-1 text-center py-2 bg-primary-light dark:bg-primary-dark text-white rounded-lg text-sm font-medium hover:opacity-90 transition-opacity">
+                                <span data-i18n="btn_live">Live Demo</span>
+                            </a>
+                            <a href="https://github.com/BekzodbekOtaboyev?tab=repositories" class="flex-1 text-center py-2 border border-gray-300 dark:border-gray-600 rounded-lg text-sm font-medium hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
+                                <span data-i18n="btn_code">Code</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="py-20 md:py-32 bg-[#F1F5F9] dark:bg-[#1E293B]">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4" data-i18n="exp_title">Learning Journey</h2>
+                <p class="text-gray-600 dark:text-gray-400" data-i18n="exp_subtitle">My path to becoming a developer</p>
+            </div>
+            
+            <div class="relative timeline-line">
+                <!-- Timeline Item 1 -->
+                <div class="relative mb-12 md:mb-0 md:h-48 reveal">
+                    <div class="md:flex items-center justify-between">
+                        <div class="md:w-5/12 md:text-right md:pr-8 mb-4 md:mb-0">
+                            <div class="bg-white dark:bg-[#0F172A] p-6 rounded-xl shadow-lg border border-gray-100 dark:border-gray-800 inline-block text-left md:text-right">
+                                <span class="text-primary-light dark:text-primary-dark font-mono text-sm">2022</span>
+                                <h3 class="font-bold text-lg mt-1" data-i18n="exp1_title">Started Learning</h3>
+                                <p class="text-gray-600 dark:text-gray-400 text-sm mt-2" data-i18n="exp1_desc">Began self-taught journey with HTML and CSS basics</p>
+                            </div>
+                        </div>
+                        <div class="absolute left-4 md:left-1/2 transform md:-translate-x-1/2 w-4 h-4 bg-primary-light dark:bg-primary-dark rounded-full border-4 border-white dark:border-[#0F172A] z-10"></div>
+                        <div class="md:w-5/12 md:pl-8 hidden md:block"></div>
+                    </div>
+                </div>
+                
+                <!-- Timeline Item 2 -->
+                <div class="relative mb-12 md:mb-0 md:h-48 reveal">
+                    <div class="md:flex items-center justify-between">
+                        <div class="md:w-5/12 hidden md:block"></div>
+                        <div class="absolute left-4 md:left-1/2 transform md:-translate-x-1/2 w-4 h-4 bg-primary-light dark:bg-primary-dark rounded-full border-4 border-white dark:border-[#0F172A] z-10"></div>
+                        <div class="md:w-5/12 md:pl-8 mb-4 md:mb-0">
+                            <div class="bg-white dark:bg-[#0F172A] p-6 rounded-xl shadow-lg border border-gray-100 dark:border-gray-800 inline-block">
+                                <span class="text-primary-light dark:text-primary-dark font-mono text-sm">2023</span>
+                                <h3 class="font-bold text-lg mt-1" data-i18n="exp2_title">JavaScript & Python</h3>
+                                <p class="text-gray-600 dark:text-gray-400 text-sm mt-2" data-i18n="exp2_desc">Deep dive into JavaScript and started Python programming</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Timeline Item 3 -->
+                <div class="relative mb-12 md:mb-0 md:h-48 reveal">
+                    <div class="md:flex items-center justify-between">
+                        <div class="md:w-5/12 md:text-right md:pr-8 mb-4 md:mb-0">
+                            <div class="bg-white dark:bg-[#0F172A] p-6 rounded-xl shadow-lg border border-gray-100 dark:border-gray-800 inline-block text-left md:text-right">
+                                <span class="text-primary-light dark:text-primary-dark font-mono text-sm">2023</span>
+                                <h3 class="font-bold text-lg mt-1">IT Park Training</h3>
+                                <p class="text-gray-600 dark:text-gray-400 text-sm mt-2" data-i18n="exp3_desc">Completed Frontend Development course at IT Park</p>
+                            </div>
+                        </div>
+                        <div class="absolute left-4 md:left-1/2 transform md:-translate-x-1/2 w-4 h-4 bg-primary-light dark:bg-primary-dark rounded-full border-4 border-white dark:border-[#0F172A] z-10"></div>
+                        <div class="md:w-5/12 md:pl-8 hidden md:block"></div>
+                    </div>
+                </div>
+                
+                <!-- Timeline Item 4 -->
+                <div class="relative reveal">
+                    <div class="md:flex items-center justify-between">
+                        <div class="md:w-5/12 hidden md:block"></div>
+                        <div class="absolute left-4 md:left-1/2 transform md:-translate-x-1/2 w-4 h-4 bg-green-500 rounded-full border-4 border-white dark:border-[#0F172A] z-10 animate-pulse"></div>
+                        <div class="md:w-5/12 md:pl-8 mb-4 md:mb-0">
+                            <div class="bg-white dark:bg-[#0F172A] p-6 rounded-xl shadow-lg border border-gray-100 dark:border-gray-800 inline-block">
+                                <span class="text-green-500 font-mono text-sm">2024 - Present</span>
+                                <h3 class="font-bold text-lg mt-1" data-i18n="exp4_title">Advanced Projects</h3>
+                                <p class="text-gray-600 dark:text-gray-400 text-sm mt-2" data-i18n="exp4_desc">Building complex projects and exploring AI integration</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 md:py-32">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4" data-i18n="contact_title">Get In Touch</h2>
+                <p class="text-gray-600 dark:text-gray-400 max-w-2xl mx-auto" data-i18n="contact_subtitle">Let's work together on your next project</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-12">
+                <!-- Contact Info -->
+                <div class="space-y-6 reveal">
+                    <div class="bg-white dark:bg-[#1E293B] p-6 rounded-2xl shadow-lg border border-gray-100 dark:border-gray-800 flex items-center gap-4 group hover:border-primary-light dark:hover:border-primary-dark transition-colors cursor-pointer" onclick="copyToClipboard('otaboyev008@gmail.com', 'email-tooltip')">
+                        <div class="w-12 h-12 bg-red-100 dark:bg-red-900/30 rounded-full flex items-center justify-center group-hover:scale-110 transition-transform">
+                            <i data-lucide="mail" class="w-6 h-6 text-red-600 dark:text-red-400"></i>
+                        </div>
+                        <div class="flex-1">
+                            <p class="text-sm text-gray-500 dark:text-gray-400">Email</p>
+                            <p class="font-medium">otaboyev008@gmail.com</p>
+                        </div>
+                        <div class="relative">
+                            <i data-lucide="copy" class="w-5 h-5 text-gray-400 group-hover:text-primary-light dark:group-hover:text-primary-dark"></i>
+                            <span id="email-tooltip" class="absolute -top-8 left-1/2 transform -translate-x-1/2 px-2 py-1 bg-gray-800 text-white text-xs rounded opacity-0 transition-opacity">Copied!</span>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white dark:bg-[#1E293B] p-6 rounded-2xl shadow-lg border border-gray-100 dark:border-gray-800 flex items-center gap-4 group hover:border-primary-light dark:hover:border-primary-dark transition-colors cursor-pointer" onclick="copyToClipboard('+998884341508', 'phone-tooltip')">
+                        <div class="w-12 h-12 bg-green-100 dark:bg-green-900/30 rounded-full flex items-center justify-center group-hover:scale-110 transition-transform">
+                            <i data-lucide="phone" class="w-6 h-6 text-green-600 dark:text-green-400"></i>
+                        </div>
+                        <div class="flex-1">
+                            <p class="text-sm text-gray-500 dark:text-gray-400">Phone</p>
+                            <p class="font-medium">+998 88 434 1508</p>
+                        </div>
+                        <div class="relative">
+                            <i data-lucide="copy" class="w-5 h-5 text-gray-400 group-hover:text-primary-light dark:group-hover:text-primary-dark"></i>
+                            <span id="phone-tooltip" class="absolute -top-8 left-1/2 transform -translate-x-1/2 px-2 py-1 bg-gray-800 text-white text-xs rounded opacity-0 transition-opacity">Copied!</span>
+                        </div>
+                    </div>
+                    
+                    <a href="https://t.me/uzbek_developerr" target="_blank" class="block bg-white dark:bg-[#1E293B] p-6 rounded-2xl shadow-lg border border-gray-100 dark:border-gray-800 flex items-center gap-4 group hover:border-primary-light dark:hover:border-primary-dark transition-colors">
+                        <div class="w-12 h-12 bg-blue-100 dark:bg-blue-900/30 rounded-full flex items-center justify-center group-hover:scale-110 transition-transform">
+                            <i data-lucide="send" class="w-6 h-6 text-blue-600 dark:text-blue-400"></i>
+                        </div>
+                        <div class="flex-1">
+                            <p class="text-sm text-gray-500 dark:text-gray-400">Telegram</p>
+                            <p class="font-medium">@uzbek_developerr</p>
+                        </div>
+                        <i data-lucide="external-link" class="w-5 h-5 text-gray-400"></i>
+                    </a>
+                    
+                    <div class="flex gap-4 pt-4">
+                        <a href="https://github.com" target="_blank" class="flex-1 bg-white dark:bg-[#1E293B] p-4 rounded-xl shadow-lg border border-gray-100 dark:border-gray-800 flex items-center justify-center gap-2 hover:border-primary-light dark:hover:border-primary-dark transition-colors">
+                            <i data-lucide="github" class="w-6 h-6"></i>
+                            <span class="font-medium">GitHub</span>
+                        </a>
+                        <a href="https://linkedin.com" target="_blank" class="flex-1 bg-white dark:bg-[#1E293B] p-4 rounded-xl shadow-lg border border-gray-100 dark:border-gray-800 flex items-center justify-center gap-2 hover:border-primary-light dark:hover:border-primary-dark transition-colors">
+                            <i data-lucide="linkedin" class="w-6 h-6 text-blue-600"></i>
+                            <span class="font-medium">LinkedIn</span>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Contact Form -->
+                <div class="bg-white dark:bg-[#1E293B] p-8 rounded-2xl shadow-lg border border-gray-100 dark:border-gray-800 reveal">
+                    <form id="contact-form" class="space-y-6">
+                        <div>
+                            <label class="block text-sm font-medium mb-2" data-i18n="form_name">Name</label>
+                            <input type="text" required class="w-full px-4 py-3 rounded-lg bg-gray-50 dark:bg-[#0F172A] border border-gray-200 dark:border-gray-700 focus:border-primary-light dark:focus:border-primary-dark focus:ring-2 focus:ring-primary-light/20 dark:focus:ring-primary-dark/20 outline-none transition-all" placeholder="John Doe">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium mb-2" data-i18n="form_email">Email</label>
+                            <input type="email" required class="w-full px-4 py-3 rounded-lg bg-gray-50 dark:bg-[#0F172A] border border-gray-200 dark:border-gray-700 focus:border-primary-light dark:focus:border-primary-dark focus:ring-2 focus:ring-primary-light/20 dark:focus:ring-primary-dark/20 outline-none transition-all" placeholder="john@example.com">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium mb-2" data-i18n="form_message">Message</label>
+                            <textarea rows="4" required class="w-full px-4 py-3 rounded-lg bg-gray-50 dark:bg-[#0F172A] border border-gray-200 dark:border-gray-700 focus:border-primary-light dark:focus:border-primary-dark focus:ring-2 focus:ring-primary-light/20 dark:focus:ring-primary-dark/20 outline-none transition-all resize-none" placeholder="Your message..."></textarea>
+                        </div>
+                        <button type="submit" class="w-full py-4 bg-primary-light dark:bg-primary-dark text-white rounded-lg font-semibold hover:shadow-lg hover:shadow-primary-light/50 dark:hover:shadow-primary-dark/50 transition-all transform hover:scale-[1.02] flex items-center justify-center gap-2">
+                            <span data-i18n="btn_send">Send Message</span>
+                            <i data-lucide="send" class="w-5 h-5"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-[#F1F5F9] dark:bg-[#1E293B] py-12 border-t border-gray-200 dark:border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-6">
+                <div class="text-center md:text-left">
+                    <span class="font-mono font-bold text-xl text-primary-light dark:text-primary-dark">&lt;Bekzodbek /&gt;</span>
+                    <p class="text-gray-600 dark:text-gray-400 text-sm mt-2">Web Developer & Python Enthusiast</p>
+                </div>
+                
+                <div class="flex items-center gap-6">
+                    <a href="https://github.com" target="_blank" class="text-gray-600 dark:text-gray-400 hover:text-primary-light dark:hover:text-primary-dark transition-colors">
+                        <i data-lucide="github" class="w-6 h-6"></i>
+                    </a>
+                    <a href="https://linkedin.com" target="_blank" class="text-gray-600 dark:text-gray-400 hover:text-primary-light dark:hover:text-primary-dark transition-colors">
+                        <i data-lucide="linkedin" class="w-6 h-6"></i>
+                    </a>
+                    <a href="https://t.me/uzbek_developerr" target="_blank" class="text-gray-600 dark:text-gray-400 hover:text-primary-light dark:hover:text-primary-dark transition-colors">
+                        <i data-lucide="send" class="w-6 h-6"></i>
+                    </a>
+                </div>
+                
+                <div class="text-center md:text-right">
+                    <div class="flex items-center gap-4 mb-2 justify-center md:justify-end">
+                        <button id="footer-lang-toggle" class="flex items-center gap-1 text-sm text-gray-600 dark:text-gray-400 hover:text-primary-light dark:hover:text-primary-dark transition-colors">
+                            <i data-lucide="globe" class="w-4 h-4"></i>
+                            <span id="footer-current-lang">English</span>
+                        </button>
+                        <button id="footer-theme-toggle" class="text-gray-600 dark:text-gray-400 hover:text-primary-light dark:hover:text-primary-dark transition-colors">
+                            <i data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
+                            <i data-lucide="moon" class="w-4 h-4 block dark:hidden"></i>
+                        </button>
+                    </div>
+                    <p class="text-gray-500 dark:text-gray-500 text-sm">© 2024 Bekzodbek Otaboyev. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-4 right-4 bg-gray-800 text-white px-6 py-3 rounded-lg shadow-lg transform translate-y-20 opacity-0 transition-all duration-300 z-50 flex items-center gap-2">
+        <i data-lucide="check-circle" class="w-5 h-5 text-green-400"></i>
+        <span id="toast-message">Message sent successfully!</span>
+    </div>
+
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+        
+        // Translations
+        const translations = {
+            en: {
+                nav_home: "Home",
+                nav_about: "About",
+                nav_skills: "Skills",
+                nav_projects: "Projects",
+                nav_experience: "Experience",
+                nav_contact: "Contact",
+                hero_greeting: "Hello, World!",
+                hero_description: "Passionate about creating beautiful, functional web experiences. Specializing in modern frontend development and Python automation.",
+                cta_projects: "View Projects",
+                cta_contact: "Contact Me",
+                about_title: "About Me",
+                about_p1: "I'm Bekzodbek Otaboyev, a passionate self-taught web developer from Uzbekistan. My journey into programming started with curiosity and has grown into a deep passion for creating digital solutions.",
+                about_p2: "I specialize in frontend development with HTML, CSS, and JavaScript, while also exploring Python for backend automation and Telegram bot development. I'm constantly learning and keeping up with modern web technologies.",
+                about_p3: "When I'm not coding, I'm exploring AI technologies, contributing to open-source projects, or learning new frameworks to expand my skill set.",
+                stat_years: "Years Learning",
+                stat_projects: "Projects",
+                skills_title: "My Skills",
+                skills_subtitle: "Technologies and tools I work with to bring ideas to life",
+                skill_frontend: "Frontend",
+                skill_backend: "Backend",
+                skill_tools: "Tools",
+                projects_title: "Featured Projects",
+                projects_subtitle: "Some of my recent work and personal projects",
+                project1_desc: "Personal portfolio website with dark/light mode and animations",
+                project2_desc: "Automated Telegram bot for task management and notifications",
+                project3_desc: "Modern landing page for an online store with responsive design",
+                btn_live: "Live Demo",
+                btn_code: "Code",
+                exp_title: "Learning Journey",
+                exp_subtitle: "My path to becoming a developer",
+                exp1_title: "Started Learning",
+                exp1_desc: "Began self-taught journey with HTML and CSS basics",
+                exp2_title: "JavaScript & Python",
+                exp2_desc: "Deep dive into JavaScript and started Python programming",
+                exp3_desc: "Completed Frontend Development course at IT Park",
+                exp4_title: "Advanced Projects",
+                exp4_desc: "Building complex projects and exploring AI integration",
+                contact_title: "Get In Touch",
+                contact_subtitle: "Let's work together on your next project",
+                form_name: "Name",
+                form_email: "Email",
+                form_message: "Message",
+                btn_send: "Send Message"
+            },
+            uz: {
+                nav_home: "Bosh sahifa",
+                nav_about: "Men haqimda",
+                nav_skills: "Ko'nikmalar",
+                nav_projects: "Loyihalar",
+                nav_experience: "Tajriba",
+                nav_contact: "Aloqa",
+                hero_greeting: "Salom, Dunyo!",
+                hero_description: "Chiroyli va funksional veb-ilovalar yaratishga ishtiyoqliman. Zamonaviy frontend dasturlash va Python avtomatlashtirishga ixtisoslashganman.",
+                cta_projects: "Loyihalarni ko'rish",
+                cta_contact: "Bog'lanish",
+                about_title: "Men haqimda",
+                about_p1: "Men Bekzodbek Otaboyev, O'zbekistondan shuhratparast o'z-o'zidan o'rgangan veb-dasturchiman. Dasturlashga sayohatim qiziqish bilan boshlandi va raqamli yechimlar yaratishga chuqur ishtiyoq bilan o'sdi.",
+                about_p2: "Men HTML, CSS va JavaScript bilan frontend dasturlashga ixtisoslashganman, shuningdek Python orqali backend avtomatlashtirish va Telegram botlarini rivojlantirishni o'rganmoqdaman.",
+                about_p3: "Dasturlashdan bo'sh vaqtimda AI texnologiyalarini o'rganaman, ochiq kodli loyihalarga hissa qo'shaman yoki yangi frameworklarni o'rganaman.",
+                stat_years: "O'qish yillari",
+                stat_projects: "Loyihalar",
+                skills_title: "Ko'nikmalarim",
+                skills_subtitle: "G'oyalarni hayotga olib kelish uchun ishlatadigan texnologiyalar va vositalar",
+                skill_frontend: "Frontend",
+                skill_backend: "Backend",
+                skill_tools: "Vositalar",
+                projects_title: "Tanlangan loyihalar",
+                projects_subtitle: "So'nggi ishlarim va shaxsiy loyihalarim",
+                project1_desc: "Quyuq/yorug' rejim va animatsiyalarga ega shaxsiy portfolio veb-sayti",
+                project2_desc: "Vazifalarni boshqarish va bildirishnomalar uchun avtomatlashtirilgan Telegram boti",
+                project3_desc: "Moslashuvchan dizaynli onlayn do'kon uchun zamonaviy landing sahifa",
+                btn_live: "Demo",
+                btn_code: "Kod",
+                exp_title: "O'rganish yo'lim",
+                exp_subtitle: "Dasturchi bo'lishga bo'lgan yo'lim",
+                exp1_title: "O'rganishni boshladim",
+                exp1_desc: "HTML va CSS asoslari bilan o'z-o'zidan o'rganishni boshladim",
+                exp2_title: "JavaScript va Python",
+                exp2_desc: "JavaScriptga chuqur sho'ng'ib, Python dasturlashni boshladim",
+                exp3_desc: "IT Parkda Frontend Development kursini tamomladim",
+                exp4_title: "Murakkab loyihalar",
+                exp4_desc: "Murakkab loyihalar qurish va AI integratsiyasini o'rganish",
+                contact_title: "Bog'lanish",
+                contact_subtitle: "Keyingi loyihangizda birga ishlash",
+                form_name: "Ism",
+                form_email: "Email",
+                form_message: "Xabar",
+                btn_send: "Xabar yuborish"
+            }
+        };
+        
+        let currentLang = 'en';
+        
+        // Theme Toggle
+        const themeToggle = document.getElementById('theme-toggle');
+        const themeToggleMobile = document.getElementById('theme-toggle-mobile');
+        const footerThemeToggle = document.getElementById('footer-theme-toggle');
+        const html = document.documentElement;
+        
+        function toggleTheme() {
+            html.classList.toggle('dark');
+            localStorage.setItem('theme', html.classList.contains('dark') ? 'dark' : 'light');
+        }
+        
+        themeToggle.addEventListener('click', toggleTheme);
+        themeToggleMobile.addEventListener('click', toggleTheme);
+        footerThemeToggle.addEventListener('click', toggleTheme);
+        
+        // Check saved theme
+        if (localStorage.getItem('theme') === 'dark' || (!localStorage.getItem('theme') && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            html.classList.add('dark');
+        }
+        
+        // Language Toggle
+        const langToggle = document.getElementById('lang-toggle');
+        const langToggleMobile = document.getElementById('lang-toggle-mobile');
+        const footerLangToggle = document.getElementById('footer-lang-toggle');
+        const currentLangSpan = document.getElementById('current-lang');
+        const currentLangMobileSpan = document.getElementById('current-lang-mobile');
+        const footerCurrentLangSpan = document.getElementById('footer-current-lang');
+        
+        function toggleLanguage() {
+            currentLang = currentLang === 'en' ? 'uz' : 'en';
+            updateLanguage();
+        }
+        
+        function updateLanguage() {
+            currentLangSpan.textContent = currentLang.toUpperCase();
+            currentLangMobileSpan.textContent = currentLang.toUpperCase();
+            footerCurrentLangSpan.textContent = currentLang === 'en' ? 'English' : "O'zbek";
+            
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (translations[currentLang][key]) {
+                    el.style.opacity = '0';
+                    setTimeout(() => {
+                        el.textContent = translations[currentLang][key];
+                        el.style.opacity = '1';
+                        el.classList.add('lang-fade');
+                    }, 150);
+                }
+            });
+            
+            // Retype the typing animation
+            typeWriter();
+        }
+        
+        langToggle.addEventListener('click', toggleLanguage);
+        langToggleMobile.addEventListener('click', toggleLanguage);
+        footerLangToggle.addEventListener('click', toggleLanguage);
+        
+        // Typing Effect
+        const roles = ['Web Developer', 'Python Enthusiast', 'Frontend Developer', 'Bot Developer'];
+        let roleIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+        const typingElement = document.getElementById('typing-role');
+        
+        function typeWriter() {
+            const currentRole = currentLang === 'en' ? roles[roleIndex] : 
+                roleIndex === 0 ? 'Veb Dasturchi' :
+                roleIndex === 1 ? 'Python Entuziasti' :
+                roleIndex === 2 ? 'Frontend Dasturchi' : 'Bot Dasturchi';
+            
+            if (isDeleting) {
+                typingElement.textContent = currentRole.substring(0, charIndex - 1);
+                charIndex--;
+            } else {
+                typingElement.textContent = currentRole.substring(0, charIndex + 1);
+                charIndex++;
+            }
+            
+            let typeSpeed = isDeleting ? 60 : 120;
+            
+            if (!isDeleting && charIndex === currentRole.length) {
+                typeSpeed = 2000;
+                isDeleting = true;
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                roleIndex = (roleIndex + 1) % roles.length;
+                typeSpeed = 500;
+            }
+            
+            setTimeout(typeWriter, typeSpeed);
+        }
+        
+        // Start typing
+        typeWriter();
+        
+        // Mobile Menu
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        
+        // Close mobile menu on link click
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+        
+        // Particle Background
+        const canvas = document.getElementById('particles-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 3 + 1;
+                this.speedX = Math.random() * 2 - 1;
+                this.speedY = Math.random() * 2 - 1;
+                this.color = `rgba(${Math.random() * 100 + 100}, ${Math.random() * 100 + 150}, 255, ${Math.random() * 0.5 + 0.2})`;
+            }
+            
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                
+                if (this.x > canvas.width) this.x = 0;
+                if (this.x < 0) this.x = canvas.width;
+                if (this.y > canvas.height) this.y = 0;
+                if (this.y < 0) this.y = canvas.height;
+            }
+            
+            draw() {
+                ctx.fillStyle = this.color;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+        
+        function initParticles() {
+            particles = [];
+            const particleCount = window.innerWidth < 768 ? 25 : 50;
+            for (let i = 0; i < particleCount; i++) {
+                particles.push(new Particle());
+            }
+        }
+        
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(particle => {
+                particle.update();
+                particle.draw();
+            });
+            
+            // Connect particles
+            particles.forEach((a, index) => {
+                particles.slice(index + 1).forEach(b => {
+                    const dx = a.x - b.x;
+                    const dy = a.y - b.y;
+                    const distance = Math.sqrt(dx * dx + dy * dy);
+                    
+                    if (distance < 150) {
+                        ctx.beginPath();
+                        ctx.strokeStyle = `rgba(100, 150, 255, ${0.1 * (1 - distance / 150)})`;
+                        ctx.lineWidth = 1;
+                        ctx.moveTo(a.x, a.y);
+                        ctx.lineTo(b.x, b.y);
+                        ctx.stroke();
+                    }
+                });
+            });
+            
+            requestAnimationFrame(animateParticles);
+        }
+        
+        resizeCanvas();
+        initParticles();
+        animateParticles();
+        
+        window.addEventListener('resize', () => {
+            resizeCanvas();
+            initParticles();
+        });
+        
+        // GSAP ScrollTrigger
+        gsap.registerPlugin(ScrollTrigger);
+        
+        // Reveal animations
+        gsap.utils.toArray('.reveal').forEach(element => {
+            gsap.fromTo(element, 
+                { opacity: 0, y: 50 },
+                {
+                    opacity: 1,
+                    y: 0,
+                    duration: 0.8,
+                    ease: "power2.out",
+                    scrollTrigger: {
+                        trigger: element,
+                        start: "top 85%",
+                        toggleActions: "play none none reverse"
+                    }
+                }
+            );
+        });
+        
+        // Skill bars animation
+        gsap.utils.toArray('.skill-bar').forEach(bar => {
+            const width = bar.getAttribute('data-width');
+            gsap.to(bar, {
+                width: width,
+                duration: 1.5,
+                ease: "power2.out",
+                scrollTrigger: {
+                    trigger: bar,
+                    start: "top 90%",
+                    toggleActions: "play none none reverse"
+                }
+            });
+        });
+        
+        // Navbar scroll effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('shadow-md');
+            } else {
+                navbar.classList.remove('shadow-md');
+            }
+        });
+        
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+        
+        // Copy to clipboard
+        function copyToClipboard(text, tooltipId) {
+            navigator.clipboard.writeText(text).then(() => {
+                const tooltip = document.getElementById(tooltipId);
+                tooltip.style.opacity = '1';
+                setTimeout(() => {
+                    tooltip.style.opacity = '0';
+                }, 2000);
+            });
+        }
+        
+        // Ripple effect
+        document.querySelectorAll('.ripple-btn').forEach(button => {
+            button.addEventListener('click', function(e) {
+                const ripple = document.createElement('span');
+                ripple.classList.add('ripple');
+                const rect = this.getBoundingClientRect();
+                const size = Math.max(rect.width, rect.height);
+                ripple.style.width = ripple.style.height = size + 'px';
+                ripple.style.left = e.clientX - rect.left - size / 2 + 'px';
+                ripple.style.top = e.clientY - rect.top - size / 2 + 'px';
+                this.appendChild(ripple);
+                setTimeout(() => ripple.remove(), 600);
+            });
+        });
+        
+        // Contact form
+        document.getElementById('contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toast-message');
+            toastMessage.textContent = currentLang === 'en' ? 'Message sent successfully!' : 'Xabar muvaffaqiyatli yuborildi!';
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
+            this.reset();
+        });
+        
+        // Counter animation for stats
+        function animateCounter(id, target, suffix = '') {
+            const element = document.getElementById(id);
+            let current = 0;
+            const increment = target / 50;
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                    element.textContent = target + suffix;
+                    clearInterval(timer);
+                } else {
+                    element.textContent = Math.floor(current) + suffix;
+                }
+            }, 30);
+        }
+        
+        // Trigger counter animation when about section is visible
+        ScrollTrigger.create({
+            trigger: "#about",
+            start: "top 70%",
+            onEnter: () => {
+                animateCounter('stat-years', 2, '+');
+                animateCounter('stat-projects', 10, '+');
+            },
+            once: true
+        });
+    </script>
+</body>
+</html>
